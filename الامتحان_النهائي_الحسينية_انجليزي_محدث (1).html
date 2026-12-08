@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الامتحان النهائي - اللغة الإنجليزية الوظيفي | مدرسة الحسينية الثانوية للبنين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #0f172a;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none; /* Prevent text selection / copying */
+        }
+
+        input, select {
+            user-select: text;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .ltr {
+            direction: ltr;
+            font-family: 'Poppins', sans-serif;
+            text-align: left;
+        }
+
+        /* Header & Top Bar */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #172554 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-info h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .header-info p {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .timer-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.45rem 0.95rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .warnings-badge {
+            background: rgba(239, 68, 68, 0.25);
+            color: #fecaca;
+            padding: 0.45rem 0.95rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            border: 1px solid rgba(239, 68, 68, 0.5);
+        }
+
+        .btn-teacher {
+            background: var(--warning);
+            color: #0f172a;
+            border: none;
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .btn-teacher:hover {
+            background: #d97706;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Login Card */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .login-box {
+            max-width: 580px;
+            margin: 2.5rem auto;
+            text-align: center;
+        }
+
+        .school-badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            border: 1px solid #bfdbfe;
+        }
+
+        .login-box h2 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .exam-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1.25rem 0;
+            border: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .meta-item span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.8rem;
+        }
+
+        .meta-item strong {
+            color: var(--secondary);
+        }
+
+        .security-notice {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            margin-bottom: 1.25rem;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .form-group {
+            text-align: right;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            padding: 0.95rem;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(30, 58, 138, 0.35);
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-top: 0.4rem;
+            display: none;
+        }
+
+        /* Exam Layout */
+        .exam-layout {
+            display: none;
+            grid-template-columns: 1fr 290px;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Question Navigator Sidebar */
+        .sidebar-nav {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 90px;
+        }
+
+        .sidebar-nav h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-text {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .q-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .q-circle {
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .q-circle:hover {
+            border-color: var(--primary-light);
+            transform: scale(1.06);
+        }
+
+        /* Answered State Shading */
+        .q-circle.answered {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.3);
+        }
+
+        .legend {
+            display: flex;
+            justify-content: space-around;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .legend span {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot.ans { background: var(--primary); }
+        .dot.unans { background: #f8fafc; border: 2px solid #cbd5e1; }
+
+        /* Questions List */
+        .question-card {
+            background: white;
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+            transition: border-color 0.2s;
+            scroll-margin-top: 100px;
+        }
+
+        .question-card.has-answer {
+            border-right: 4px solid var(--accent);
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            direction: ltr;
+        }
+
+        .q-badges {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            flex-shrink: 0;
+        }
+
+        .q-num {
+            background: var(--primary);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .q-cat-tag {
+            font-size: 0.7rem;
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            border: 1px solid #dbeafe;
+        }
+
+        .q-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0f172a;
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 0.75rem;
+            direction: ltr;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            background: #f8fafc;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary-light);
+            background: #eff6ff;
+        }
+
+        .option-label input[type="radio"] {
+            accent-color: var(--primary);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .option-label.selected {
+            background: #dbeafe;
+            border-color: var(--primary);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            transition: all 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Result Screen */
+        .result-box {
+            display: none;
+            max-width: 650px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 1.5rem auto;
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
+        }
+
+        .score-circle.expelled {
+            background: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%);
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35);
+        }
+
+        .score-circle .big-score {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .score-circle .total-score {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .status-syncing { background: #fef3c7; color: #b45309; }
+        .status-success { background: #d1fae5; color: #065f46; }
+        .status-offline { background: #fee2e2; color: #991b1b; }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 950px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-btn {
+            background: #f1f5f9;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Anti-Cheating Warning Modal */
+        .cheat-alert-box {
+            max-width: 480px;
+            text-align: center;
+            border-top: 8px solid var(--danger);
+        }
+
+        .cheat-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cheat-counter-pill {
+            display: inline-block;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-weight: 800;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            margin: 0.75rem 0;
+            border: 1px solid #fca5a5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 0.75rem 0.85rem;
+            text-align: right;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        .badge-status-ok {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .badge-status-expelled {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .dashboard-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-excel {
+            background: #15803d;
+            color: white;
+            border: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-excel:hover {
+            background: #166534;
+        }
+
+        .btn-setup {
+            background: #eff6ff;
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .code-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.82rem;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+            margin: 0.75rem 0;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<header>
+    <div class="header-info">
+        <h1>مدرسة الحسينية الثانوية للبنين</h1>
+        <p>الامتحان النهائي - اللغة الإنجليزية الوظيفي | الصف الأول الثانوي الأكاديمي</p>
+    </div>
+    <div class="header-actions">
+        <div class="warnings-badge" id="warningsBadge" style="display: none;">
+            <span>🚨 تنبيهات الغش:</span>
+            <span id="cheatCountDisplay">0 / 2</span>
+        </div>
+        <div class="timer-badge" id="timerDisplay" style="display: none;">
+            <span>⏱️ الوقت:</span>
+            <span id="timeElapsed" class="ltr">00:00</span>
+        </div>
+        <button type="button" class="btn-teacher" onclick="openTeacherLogin()">
+            <span>📊</span> لوحة المعلم
+        </button>
+    </div>
+</header>
+
+<div class="container">
+    <!-- 1. LOGIN SCREEN -->
+    <div class="card login-box" id="loginScreen">
+        <div class="school-badge">وزارة التربية والتعليم - مدرسة الحسينية الثانوية للبنين</div>
+        <h2>الامتحان النهائي لمبحث اللغة الإنجليزية الوظيفي</h2>
+        <p style="color: var(--text-muted);">الصف الأول الثانوي الأكاديمي | إعداد المعلم: محمد تيسير الخرشة</p>
+
+        <div class="exam-meta-grid">
+            <div class="meta-item">
+                <span>العلامة العظمى</span>
+                <strong>80 علامة</strong>
+            </div>
+            <div class="meta-item">
+                <span>عدد الأسئلة</span>
+                <strong>30 سؤال (ترتيب عشوائي)</strong>
+            </div>
+            <div class="meta-item">
+                <span>حالة الحفظ</span>
+                <strong>سحابي (Google Sheets)</strong>
+            </div>
+            <div class="meta-item">
+                <span>نظام المراقبة</span>
+                <strong>فرصتان فقط قبل الإخراج</strong>
+            </div>
+        </div>
+
+        <div class="security-notice">
+            ⚠️ <strong>تعليمات النزاهة والرقابة الإلكترونية:</strong><br>
+            يُمنع مغادرة صفحة الامتحان أو فتح نوافذ وتطبيقات أخرى أثناء الحل. لديك <strong>فرصتان (تحذيران) فقط</strong>، وفي المرة الثالثة سيتم <strong>إخراجك تلقائياً من الامتحان</strong> وإغلاق الورقة واعتماد النتيجة المسجلة.
+        </div>
+
+        <form id="loginForm" onsubmit="handleStartExam(event)">
+            <div class="form-group">
+                <label for="studentName">اسم الطالب الثلاثي (إجباري لبدء الامتحان) <span style="color:red">*</span></label>
+                <input type="text" id="studentName" class="form-control" placeholder="أدخل اسمك الثلاثي باللغة العربية هنا..." autocomplete="off">
+                <div class="error-msg" id="nameError">⚠️ يرجى إدخال اسم الطالب الثلاثي بشكل صحيح لبدء الامتحان.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="studentSection">الشعبة الدراسية</label>
+                <select id="studentSection" class="form-control">
+                    <option value="أ">الشعبة ( أ )</option>
+                    <option value="ب">الشعبة ( ب )</option>
+                    <option value="ج">الشعبة ( ج )</option>
+                    <option value="د">الشعبة ( د )</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary">🚀 بدء الامتحان الآن</button>
+        </form>
+    </div>
+
+    <!-- 2. EXAM SCREEN -->
+    <div class="exam-layout" id="examScreen">
+        <div id="questionsContainer"></div>
+
+        <aside class="sidebar-nav">
+            <h3>
+                <span>خريطة الأسئلة</span>
+                <span class="progress-text" id="answeredCounter">0 / 30</span>
+            </h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+                الطالب: <strong id="displayStudentName" style="color: var(--secondary);"></strong>
+            </p>
+            <div class="q-grid" id="questionCircles"></div>
+            <div class="legend">
+                <span><i class="dot ans"></i> تمّت الإجابة</span>
+                <span><i class="dot unans"></i> غير مجاب</span>
+            </div>
+            <button type="button" class="btn-submit" onclick="confirmSubmitExam()">✅ إنهاء وتسليم الامتحان</button>
+        </aside>
+    </div>
+
+    <!-- 3. RESULT SCREEN -->
+    <div class="card result-box" id="resultScreen">
+        <div class="school-badge" id="resultStatusBadge">تم تسليم الامتحان بنجاح</div>
+        <h2 id="resStudentName" style="color: var(--primary); font-size: 1.6rem;"></h2>
+        <p id="resStudentSection" style="color: var(--text-muted);"></p>
+
+        <div id="expulsionNoticeBox" style="display: none; background: #fee2e2; border: 1px solid #f87171; color: #991b1b; padding: 1rem; border-radius: 12px; margin-top: 1rem; font-weight: 700;">
+            ⛔ تم إخراجك من الامتحان تلقائياً لتجاوز الحد المسموح به من محاولات الخروج أو الغش (3 مخالفات).
+        </div>
+
+        <div class="score-circle" id="scoreCircleBox">
+            <span class="big-score" id="resScore80">0</span>
+            <span class="total-score">من 80 علامة</span>
+        </div>
+
+        <div class="exam-meta-grid">
+            <div class="meta-item">
+                <span>الإجابات الصحيحة</span>
+                <strong id="resCorrectCount">0 / 30</strong>
+            </div>
+            <div class="meta-item">
+                <span>الوقت المستغرق</span>
+                <strong id="resTimeTaken" class="ltr">00:00</strong>
+            </div>
+        </div>
+
+        <div id="cloudSyncStatus" class="status-pill status-syncing">
+            ⏳ جاري إرسال النتيجة وحفظها سحابياً على Google Sheets...
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+            <button type="button" class="btn-primary" style="max-width: 280px;" onclick="location.reload()">🔄 العودة للشاشة الرئيسية</button>
+        </div>
+    </div>
+</div>
+
+<!-- ANTI-CHEATING WARNING MODAL (FOR STRIKES 1 & 2) -->
+<div class="modal-overlay" id="cheatWarningModal">
+    <div class="modal-content cheat-alert-box">
+        <div class="cheat-icon">⚠️</div>
+        <h3 style="color: var(--danger); font-size: 1.4rem;">تحذير أمني: محاولة خروج من صفحة الامتحان!</h3>
+        <div class="cheat-counter-pill" id="cheatModalCounter">المخالفة رقم 1 من 2</div>
+        <p style="color: var(--text-main); font-size: 0.98rem; margin: 0.75rem 0 1.25rem 0;" id="cheatModalMessage">
+            يُمنع مغادرة شاشة الامتحان أو التبديل إلى نافذة أخرى. تبقى لديك فرصة واحدة فقط قبل الإخراج التلقائي!
+        </p>
+        <button type="button" class="btn-primary" style="background: var(--danger);" onclick="closeModal('cheatWarningModal')">فهمت، العودة للامتحان</button>
+    </div>
+</div>
+
+<!-- TEACHER PASSWORD MODAL -->
+<div class="modal-overlay" id="passwordModal">
+    <div class="modal-content" style="max-width: 420px; text-align: center;">
+        <div class="modal-header">
+            <h3>🔒 دخول لوحة المعلم</h3>
+            <button class="close-btn" onclick="closeModal('passwordModal')">&times;</button>
+        </div>
+        <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.92rem;">
+            هذه المنطقة محمية ومخصصة للمعلم <strong>محمد تيسير الخرشة</strong> فقط.
+        </p>
+        <div class="form-group">
+            <input type="password" id="teacherPassInput" class="form-control ltr" placeholder="أدخل الرقم السري..." onkeydown="if(event.key==='Enter') verifyTeacherPass()">
+            <div class="error-msg" id="passError">❌ الرقم السري غير صحيح!</div>
+        </div>
+        <button type="button" class="btn-primary" onclick="verifyTeacherPass()">فتح لوحة النتائج</button>
+    </div>
+</div>
+
+<!-- TEACHER DASHBOARD MODAL -->
+<div class="modal-overlay" id="dashboardModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h3>📊 لوحة المعلم - سجل نتائج الطلاب (من 80)</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">مدرسة الحسينية الثانوية للبنين | الأول الثانوي الأكاديمي</p>
+            </div>
+            <button class="close-btn" onclick="closeModal('dashboardModal')">&times;</button>
+        </div>
+
+        <div class="dashboard-toolbar">
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button type="button" class="btn-excel" onclick="exportToExcel()">
+                    📥 تصدير النتائج إلى ملف Excel (.xlsx)
+                </button>
+                <button type="button" class="btn-setup" onclick="toggleGoogleSetup()">
+                    ☁️ إعداد الربط السحابي (Google Sheets)
+                </button>
+            </div>
+            <span id="recordsCountBadge" style="font-weight: 700; color: var(--primary);">عدد الطلاب: 0</span>
+        </div>
+
+        <!-- Google Apps Script Setup Box -->
+        <div id="googleSetupBox" style="display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem;">
+            <h4 style="color: var(--primary); margin-bottom: 0.5rem;">🔗 خطوات الحفظ التلقائي المباشر في Google Sheets (بدون سيرفر خارجي):</h4>
+            <ol style="padding-right: 1.25rem; font-size: 0.88rem; color: var(--text-main);">
+                <li>افتح <strong>Google Drive</strong> وأنشئ جدول بيانات جديد (Google Sheet) باسم <code>نتائج_الانجليزي_الوظيفي</code>.</li>
+                <li>من القائمة العلوية اختر <strong>الإضافات (Extensions) &gt; Apps Script</strong>.</li>
+                <li>امسح الكود الموجود والصق الكود التالي ثم اضغط حفظ:</li>
+            </ol>
+            <div class="code-block">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["اسم الطالب", "الشعبة", "العلامة من 80", "الإجابات الصحيحة من 30", "الوقت المستغرق", "حالة التسليم", "تاريخ ووقت التسليم"]);
+  }
+  sheet.appendRow([data.studentName, data.section, data.score80, data.correctCount, data.timeTaken, data.status, data.timestamp]);
+  return ContentService.createTextOutput(JSON.stringify({status: "success"})).setMimeType(ContentService.MimeType.JSON);
+}</div>
+            <ol start="4" style="padding-right: 1.25rem; font-size: 0.88rem; color: var(--text-main); margin-bottom: 0.75rem;">
+                <li>اضغط <strong>نشر (Deploy) &gt; نشر جديد (New deployment)</strong>، واختر النوع <strong>تطبيق ويب (Web app)</strong>، واجعل الوصول <strong>أي شخص (Anyone)</strong>، ثم انسخ الرابط وضعه هنا:</li>
+            </ol>
+            <div style="display: flex; gap: 0.5rem;">
+                <input type="text" id="googleScriptUrlInput" class="form-control ltr" placeholder="https://script.google.com/macros/s/.../exec">
+                <button type="button" class="btn-primary" style="width: auto; padding: 0 1.5rem;" onclick="saveGoogleScriptUrl()">حفظ الرابط</button>
+            </div>
+        </div>
+
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>اسم الطالب</th>
+                        <th>الشعبة</th>
+                        <th>العلامة (من 80)</th>
+                        <th>الصحيحة (من 30)</th>
+                        <th>الوقت</th>
+                        <th>حالة التسليم</th>
+                        <th>التاريخ والوقت</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsTableBody">
+                    <tr><td colspan="8" style="text-align: center; color: var(--text-muted);">لا توجد نتائج مسجلة بعد.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // 1. ALL 30 QUESTIONS POOL (WITH CATEGORIES)
+    // ==========================================
+    const questionsPool = [
+        // Part One: Reading Comprehension & Headings
+        { id: 1, category: "Reading", q: "Which heading fits the opening paragraph that defines and introduces smart devices worn on the body?", options: ["What is wearable technology?", "The exosuit", "The position of objects", "The working environment"], correct: 0 },
+        { id: 2, category: "Reading", q: "Which heading fits the paragraph about a powered or mechanical suit worn to support workers' strength and movement?", options: ["The exosuit", "The body", "The position of objects", "What is wearable technology?"], correct: 0 },
+        { id: 3, category: "Reading", q: "Which heading fits the paragraph that tracks where tools, equipment, or items are located in the workplace?", options: ["The position of objects", "The body", "The working environment", "The exosuit"], correct: 0 },
+        { id: 4, category: "Reading", q: "Which heading fits the paragraph that tracks heart rate, fatigue, posture, and physical health signs of workers?", options: ["The body", "The working environment", "The position of objects", "The exosuit"], correct: 0 },
+        { id: 5, category: "Reading", q: "Which heading fits the paragraph about surrounding conditions such as temperature, noise, and air quality?", options: ["The working environment", "The body", "The exosuit", "What is wearable technology?"], correct: 0 },
+        { id: 6, category: "Reading", q: "Workplace safety is more important to employers than to employees. (According to the text, this statement is ...)", options: ["False (F)", "True (T)", "No Answer (NA)", "Not mentioned in the text"], correct: 0 },
+        { id: 7, category: "Reading", q: "Some wearables can help protect people from dangers in the workplace.", options: ["True (T)", "False (F)", "No Answer (NA)", "Incorrect statement"], correct: 0 },
+        { id: 8, category: "Reading", q: "Wearables are too expensive for most companies.", options: ["No Answer (NA)", "True (T)", "False (F)", "Explicitly stated as True"], correct: 0 },
+
+        // Part Two: Grammar - Modals
+        { id: 9, category: "Grammar", q: "I'd like to come with you, but I ________ work until 6 pm today.", options: ["have to", "can", "shouldn't", "mustn't"], correct: 0 },
+        { id: 10, category: "Grammar", q: "You ________ walk in the vehicle zone in the warehouse.", options: ["mustn't", "don't have to", "can", "have to"], correct: 0 },
+        { id: 11, category: "Grammar", q: "I ________ wear PPE because I work in an office.", options: ["don't have to", "mustn't", "must", "had to"], correct: 0 },
+        { id: 12, category: "Grammar", q: "You ________ wear a high-visibility vest in the factory so that other people can see you.", options: ["must", "mustn't", "shouldn't", "doesn't have to"], correct: 0 },
+        { id: 13, category: "Grammar", q: "I ________ learn the right way to lift heavy objects on my first day at work.", options: ["had to", "must", "shouldn't", "mustn't"], correct: 0 },
+        { id: 14, category: "Grammar", q: "We don't have to, but we ________ wear steel-toed boots because they make us feel safer.", options: ["should", "don't have to", "mustn't", "can't"], correct: 0 },
+
+        // Part Three: Workplace Vocabulary & Safety
+        { id: 15, category: "Vocabulary", q: "Companies have to do all they can to ________ even small accidents in the workplace.", options: ["prevent", "protect", "warn", "follow"], correct: 0 },
+        { id: 16, category: "Vocabulary", q: "I ask employees to ________ any possible hazards to me.", options: ["report", "check", "protect", "ensure"], correct: 0 },
+        { id: 17, category: "Vocabulary", q: "Equipment must be in good working order if we want to ________ our employees.", options: ["protect", "prevent", "report", "follow"], correct: 0 },
+        { id: 18, category: "Vocabulary", q: "If you notice smoke in the warehouse, you must ________ other employees.", options: ["warn", "follow", "check", "protect"], correct: 0 },
+        { id: 19, category: "Vocabulary", q: "Regular fire training is one way to ________ that everyone follows the rules.", options: ["ensure", "check", "prevent", "warn"], correct: 0 },
+        { id: 20, category: "Vocabulary", q: "It's my responsibility to make sure everyone ________ the rules.", options: ["follows", "protects", "reports", "warns"], correct: 0 },
+        { id: 21, category: "Vocabulary", q: "Adel ________ a co-worker in the vehicle zone with his forklift.", options: ["hit", "slipped", "tripped", "lifted"], correct: 0 },
+        { id: 22, category: "Vocabulary", q: "There was oil on the warehouse floor so Samer ________ and hurt his leg.", options: ["slipped", "hit", "tripped", "lifted"], correct: 0 },
+        { id: 23, category: "Vocabulary", q: "Noha cut her hand, but we couldn't find the ________ so we had to take her to the doctor.", options: ["first-aid kit", "fire extinguisher", "forklift", "pallet"], correct: 0 },
+        { id: 24, category: "Vocabulary", q: "Khalil ________ over a pallet because he was watching a video on his phone.", options: ["tripped", "slipped", "hit", "lifted"], correct: 0 },
+        { id: 25, category: "Vocabulary", q: "When Imad was cleaning aisle four, he ________ some heavy boxes and hurt his back.", options: ["lifted", "tripped", "hit", "slipped"], correct: 0 },
+        { id: 26, category: "Vocabulary", q: "A fire started in the warehouse, but we put it out quickly with a ________.", options: ["fire extinguisher", "first-aid kit", "forklift", "pallet"], correct: 0 },
+        { id: 27, category: "Grammar", q: "You ________ be a tester of our new PPE with wearable technology if you want to.", options: ["must", "can", "shouldn't", "don't have to"], correct: 0 },
+        { id: 28, category: "Grammar", q: "Please tell Amer that he ________ have a one-hour lunch break. That's against the rules!", options: ["shouldn't", "can't", "have to", "must"], correct: 0 },
+        { id: 29, category: "Grammar", q: "You ________ report any workplace hazards you notice.", options: ["must", "can't", "shouldn't", "don't have to"], correct: 0 },
+        { id: 30, category: "Grammar", q: "You ________ leave rubbish on the warehouse floor.", options: ["mustn't", "don't have to", "should", "had to"], correct: 0 }
+    ];
+
+    // ==========================================
+    // 2. STATE & CONFIGURATION
+    // ==========================================
+    const DEFAULT_GOOGLE_SCRIPT_URL = ""; 
+    const TEACHER_PASSWORD = "MK1978mk";
+    const MAX_CHEAT_WARNINGS = 2; // 2 chances; 3rd violation expels student
+
+    let studentName = "";
+    let studentSection = "";
+    let startTime = null;
+    let timerInterval = null;
+    let isExamActive = false;
+    let cheatViolations = 0;
+    let lastViolationTime = 0;
+
+    // Keyed by display index (1 to 30)
+    let userAnswers = {}; 
+    let renderedQuestions = []; 
+
+    // ==========================================
+    // 3. FISHER-YATES RANDOMIZATION
+    // ==========================================
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function shuffleOptions(optionsArray, correctIdx) {
+        const mapped = optionsArray.map((text, idx) => ({
+            text,
+            isCorrect: idx === correctIdx
+        }));
+        return shuffleArray(mapped);
+    }
+
+    // ==========================================
+    // 4. LOGIN & START EXAM
+    // ==========================================
+    function handleStartExam(event) {
+        if (event) event.preventDefault();
+        
+        const nameInput = document.getElementById("studentName");
+        const errorMsg = document.getElementById("nameError");
+        const rawName = nameInput.value.trim();
+
+        if (!rawName || rawName.length < 3) {
+            errorMsg.style.display = "block";
+            nameInput.focus();
+            return;
+        }
+
+        errorMsg.style.display = "none";
+        studentName = rawName;
+        studentSection = document.getElementById("studentSection").value;
+        cheatViolations = 0;
+        userAnswers = {};
+        isExamActive = true;
+
+        document.getElementById("displayStudentName").textContent = `${studentName} (${studentSection})`;
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("examScreen").style.display = "grid";
+        document.getElementById("timerDisplay").style.display = "flex";
+        document.getElementById("warningsBadge").style.display = "flex";
+        document.getElementById("cheatCountDisplay").textContent = `0 / ${MAX_CHEAT_WARNINGS}`;
+
+        buildRandomizedExamUI();
+        startTimer();
+    }
+
+    function startTimer() {
+        startTime = Date.now();
+        timerInterval = setInterval(() => {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            document.getElementById("timeElapsed").textContent = formatSeconds(elapsed);
+        }, 1000);
+    }
+
+    function formatSeconds(sec) {
+        const mins = String(Math.floor(sec / 60)).padStart(2, '0');
+        const secs = String(sec % 60).padStart(2, '0');
+        return `${mins}:${secs}`;
+    }
+
+    function buildRandomizedExamUI() {
+        const container = document.getElementById("questionsContainer");
+        const circlesContainer = document.getElementById("questionCircles");
+        container.innerHTML = "";
+        circlesContainer.innerHTML = "";
+        renderedQuestions = [];
+
+        const letters = ["A", "B", "C", "D"];
+        // Randomize question order for every student start!
+        const randomizedQuestions = shuffleArray(questionsPool);
+
+        randomizedQuestions.forEach((qObj, index) => {
+            const displayNum = index + 1;
+            const shuffledOpts = shuffleOptions(qObj.options, qObj.correct);
+            
+            renderedQuestions.push({
+                displayNum: displayNum,
+                originalId: qObj.id,
+                options: shuffledOpts
+            });
+
+            // Create sidebar circle (1 to 30)
+            const circle = document.createElement("button");
+            circle.type = "button";
+            circle.className = "q-circle";
+            circle.id = `circle-${displayNum}`;
+            circle.textContent = displayNum;
+            circle.title = `الانتقال إلى السؤال ${displayNum}`;
+            circle.onclick = () => {
+                document.getElementById(`q-card-${displayNum}`).scrollIntoView({ behavior: "smooth" });
+            };
+            circlesContainer.appendChild(circle);
+
+            // Create Question Card
+            const card = document.createElement("div");
+            card.className = "question-card";
+            card.id = `q-card-${displayNum}`;
+
+            let optionsHtml = `<div class="options-grid">`;
+            shuffledOpts.forEach((opt, optIdx) => {
+                optionsHtml += `
+                    <label class="option-label" id="lbl-${displayNum}-${optIdx}" onclick="selectAnswer(${displayNum}, ${optIdx})">
+                        <input type="radio" name="q_${displayNum}" value="${optIdx}">
+                        <span><strong>${letters[optIdx]})</strong> ${opt.text}</span>
+                    </label>
+                `;
+            });
+            optionsHtml += `</div>`;
+
+            card.innerHTML = `
+                <div class="q-header">
+                    <div class="q-badges">
+                        <span class="q-num">Q${displayNum}</span>
+                        <span class="q-cat-tag">${qObj.category}</span>
+                    </div>
+                    <div class="q-text">${qObj.q}</div>
+                </div>
+                ${optionsHtml}
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function selectAnswer(displayNum, optIdx) {
+        userAnswers[displayNum] = optIdx;
+
+        // Shade sidebar circle
+        const circle = document.getElementById(`circle-${displayNum}`);
+        if (circle) circle.classList.add("answered");
+
+        // Highlight card border
+        const card = document.getElementById(`q-card-${displayNum}`);
+        if (card) card.classList.add("has-answer");
+
+        // Style selected option label
+        for (let i = 0; i < 4; i++) {
+            const lbl = document.getElementById(`lbl-${displayNum}-${i}`);
+            if (lbl) {
+                if (i === optIdx) {
+                    lbl.classList.add("selected");
+                    lbl.querySelector("input").checked = true;
+                } else {
+                    lbl.classList.remove("selected");
+                }
+            }
+        }
+
+        // Update counter
+        const answeredCount = Object.keys(userAnswers).length;
+        document.getElementById("answeredCounter").textContent = `${answeredCount} / 30`;
+    }
+
+    // ==========================================
+    // 5. ANTI-CHEATING SYSTEM (2 CHANCES + EXPULSION)
+    // ==========================================
+    function triggerCheatingViolation() {
+        if (!isExamActive) return;
+
+        // Debounce rapid double events (e.g., blur + visibilitychange within 1 second)
+        const now = Date.now();
+        if (now - lastViolationTime < 1200) return;
+        lastViolationTime = now;
+
+        cheatViolations++;
+        document.getElementById("cheatCountDisplay").textContent = `${Math.min(cheatViolations, MAX_CHEAT_WARNINGS)} / ${MAX_CHEAT_WARNINGS}`;
+
+        if (cheatViolations <= MAX_CHEAT_WARNINGS) {
+            // Show warning modal (Chance 1 or Chance 2)
+            const remaining = MAX_CHEAT_WARNINGS - cheatViolations;
+            document.getElementById("cheatModalCounter").textContent = `المخالفة رقم ${cheatViolations} من ${MAX_CHEAT_WARNINGS}`;
+            
+            if (remaining === 1) {
+                document.getElementById("cheatModalMessage").innerHTML = 
+                    "لقد غادرت صفحة الامتحان! هذه هي <strong>الفرصة الأولى</strong>.<br>تبقى لديك <strong>فرصة واحدة أخيرة فقط</strong>، وفي حال التكرار سيتم إخراجك من الامتحان فوراً.";
+            } else {
+                document.getElementById("cheatModalMessage").innerHTML = 
+                    "تنبيه أخير! هذه هي <strong>الفرصة الثانية والأخيرة</strong>.<br>أي محاولة خروج قادمة ستؤدي إلى <strong>إخراجك تلقائياً من الامتحان</strong> وحفظ علامتك الحالية.";
+            }
+            document.getElementById("cheatWarningModal").style.display = "flex";
+        } else {
+            // 3rd violation -> Immediate Expulsion & Auto-Submit
+            closeModal("cheatWarningModal");
+            submitExam(true);
+        }
+    }
+
+    // Detect tab switching / minimizing browser
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden && isExamActive) {
+            triggerCheatingViolation();
+        }
+    });
+
+    // Detect window losing focus (switching to another app or split screen)
+    window.addEventListener("blur", () => {
+        if (isExamActive) {
+            triggerCheatingViolation();
+        }
+    });
+
+    // Block common copy/devtools shortcuts during exam
+    document.addEventListener("keydown", (e) => {
+        if (!isExamActive) return;
+        if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'u', 's', 'p'].includes(e.key.toLowerCase())) {
+            e.preventDefault();
+        }
+    });
+
+    // ==========================================
+    // 6. SUBMIT EXAM (NORMAL OR EXPELLED)
+    // ==========================================
+    function confirmSubmitExam() {
+        const answeredCount = Object.keys(userAnswers).length;
+        const unanswered = 30 - answeredCount;
+        let msg = "هل أنت متأكد من رغبتك في إنهاء الامتحان وتسليم الإجابات؟";
+        if (unanswered > 0) {
+            msg = `لقد أجبت على ${answeredCount} سؤالاً وتبقى ${unanswered} سؤال بدون إجابة.
+هل تريد تسليم الامتحان على أي حال؟`;
+        }
+
+        if (confirm(msg)) {
+            submitExam(false);
+        }
+    }
+
+    async function submitExam(isExpelled = false) {
+        isExamActive = false;
+        clearInterval(timerInterval);
+        const elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+        const timeTakenStr = formatSeconds(elapsedSec);
+
+        // Calculate score based on answered questions
+        let correctCount = 0;
+        renderedQuestions.forEach(q => {
+            const chosenIdx = userAnswers[q.displayNum];
+            if (chosenIdx !== undefined && q.options[chosenIdx] && q.options[chosenIdx].isCorrect) {
+                correctCount++;
+            }
+        });
+
+        const rawScore80 = (correctCount / 30) * 80;
+        const score80 = Number.isInteger(rawScore80) ? rawScore80 : Number(rawScore80.toFixed(1));
+
+        const statusLabel = isExpelled ? "إخراج للغش (3 مخالفات)" : "تسليم نظامي";
+
+        const record = {
+            studentName: studentName,
+            section: studentSection,
+            score80: score80,
+            correctCount: correctCount,
+            timeTaken: timeTakenStr,
+            status: statusLabel,
+            isExpelled: isExpelled,
+            timestamp: new Date().toLocaleString('ar-JO')
+        };
+
+        // Save locally
+        saveRecordLocally(record);
+
+        // Switch UI to Result Screen
+        document.getElementById("examScreen").style.display = "none";
+        document.getElementById("timerDisplay").style.display = "none";
+        document.getElementById("warningsBadge").style.display = "none";
+        document.getElementById("resultScreen").style.display = "block";
+
+        if (isExpelled) {
+            document.getElementById("resultStatusBadge").textContent = "⛔ تم إنهاء الامتحان وإخراج الطالب";
+            document.getElementById("resultStatusBadge").style.background = "#fee2e2";
+            document.getElementById("resultStatusBadge").style.color = "#991b1b";
+            document.getElementById("expulsionNoticeBox").style.display = "block";
+            document.getElementById("scoreCircleBox").classList.add("expelled");
+        }
+
+        document.getElementById("resStudentName").textContent = record.studentName;
+        document.getElementById("resStudentSection").textContent = `الصف الأول الثانوي الأكاديمي - الشعبة (${record.section})`;
+        document.getElementById("resScore80").textContent = record.score80;
+        document.getElementById("resCorrectCount").textContent = `${record.correctCount} / 30`;
+        document.getElementById("resTimeTaken").textContent = record.timeTaken;
+
+        // Send to Google Sheets Cloud
+        await sendToGoogleCloud(record);
+    }
+
+    function saveRecordLocally(record) {
+        const existing = JSON.parse(localStorage.getItem("husseiniya_exam_results") || "[]");
+        existing.push(record);
+        localStorage.setItem("husseiniya_exam_results", JSON.stringify(existing));
+    }
+
+    async function sendToGoogleCloud(record) {
+        const statusEl = document.getElementById("cloudSyncStatus");
+        const scriptUrl = localStorage.getItem("google_sheets_web_app_url") || DEFAULT_GOOGLE_SCRIPT_URL;
+
+        if (!scriptUrl) {
+            statusEl.className = "status-pill status-success";
+            statusEl.innerHTML = "✅ تم حفظ النتيجة في سجل المعلم بنجاح (جاهز للتصدير إلى Excel).";
+            return;
+        }
+
+        try {
+            await fetch(scriptUrl, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(record)
+            });
+            statusEl.className = "status-pill status-success";
+            statusEl.innerHTML = "☁️ تم إرسال النتيجة وحفظها سحابياً في Google Sheets بنجاح!";
+        } catch (err) {
+            statusEl.className = "status-pill status-offline";
+            statusEl.innerHTML = "⚠️ تم الحفظ محلياً، تعذر الاتصال بسحابة Google حالياً.";
+        }
+    }
+
+    // ==========================================
+    // 7. TEACHER DASHBOARD & EXCEL EXPORT
+    // ==========================================
+    function openTeacherLogin() {
+        document.getElementById("teacherPassInput").value = "";
+        document.getElementById("passError").style.display = "none";
+        document.getElementById("passwordModal").style.display = "flex";
+        setTimeout(() => document.getElementById("teacherPassInput").focus(), 100);
+    }
+
+    function verifyTeacherPass() {
+        const input = document.getElementById("teacherPassInput").value;
+        if (input === TEACHER_PASSWORD) {
+            closeModal("passwordModal");
+            loadDashboardData();
+            document.getElementById("dashboardModal").style.display = "flex";
+        } else {
+            document.getElementById("passError").style.display = "block";
+        }
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).style.display = "none";
+    }
+
+    function toggleGoogleSetup() {
+        const box = document.getElementById("googleSetupBox");
+        box.style.display = box.style.display === "none" ? "block" : "none";
+        const savedUrl = localStorage.getItem("google_sheets_web_app_url") || DEFAULT_GOOGLE_SCRIPT_URL;
+        document.getElementById("googleScriptUrlInput").value = savedUrl;
+    }
+
+    function saveGoogleScriptUrl() {
+        const url = document.getElementById("googleScriptUrlInput").value.trim();
+        localStorage.setItem("google_sheets_web_app_url", url);
+        alert("✅ تم حفظ رابط الربط السحابي مع Google Sheets بنجاح!");
+    }
+
+    function loadDashboardData() {
+        const records = JSON.parse(localStorage.getItem("husseiniya_exam_results") || "[]");
+        const tbody = document.getElementById("resultsTableBody");
+        document.getElementById("recordsCountBadge").textContent = `عدد الطلاب: ${records.length}`;
+
+        if (records.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted);">لا توجد نتائج مسجلة بعد.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = records.map((r, idx) => `
+            <tr>
+                <td>${idx + 1}</td>
+                <td><strong>${r.studentName}</strong></td>
+                <td>${r.section}</td>
+                <td><strong style="color: var(--primary);">${r.score80} / 80</strong></td>
+                <td>${r.correctCount} / 30</td>
+                <td class="ltr">${r.timeTaken}</td>
+                <td>
+                    <span class="${r.isExpelled ? 'badge-status-expelled' : 'badge-status-ok'}">
+                        ${r.status || 'تسليم نظامي'}
+                    </span>
+                </td>
+                <td>${r.timestamp}</td>
+            </tr>
+        `).join("");
+    }
+
+    function exportToExcel() {
+        const records = JSON.parse(localStorage.getItem("husseiniya_exam_results") || "[]");
+        if (records.length === 0) {
+            alert("لا توجد بيانات طلاب لتصديرها حالياً.");
+            return;
+        }
+
+        const excelData = records.map((r, index) => ({
+            "الرقم": index + 1,
+            "اسم الطالب": r.studentName,
+            "الشعبة": r.section,
+            "العلامة المستحقة (من 80)": r.score80,
+            "الإجابات الصحيحة (من 30)": r.correctCount,
+            "الوقت المستغرق": r.timeTaken,
+            "حالة التسليم": r.status || "تسليم نظامي",
+            "تاريخ ووقت التسليم": r.timestamp
+        }));
+
+        const worksheet = XLSX.utils.json_to_sheet(excelData);
+        worksheet["!cols"] = [
+            { wch: 8 },
+            { wch: 30 },
+            { wch: 10 },
+            { wch: 22 },
+            { wch: 22 },
+            { wch: 16 },
+            { wch: 24 },
+            { wch: 25 }
+        ];
+
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, "نتائج الطلاب");
+        XLSX.writeFile(workbook, "نتائج_الامتحان_النهائي_الحسينية.xlsx");
+    }
+</script>
+
+</body>
+</html>
